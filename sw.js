@@ -1,4 +1,4 @@
-const CACHE_NAME = 'medpharm-pwa-v1';
+const CACHE_NAME = 'medpharm-pwa-v2';
 const CORE_ASSETS = ['./', './index.html', './style.css', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
   if (url.pathname.includes('mks.html') || url.hostname.includes('selar.com')) {
     e.respondWith(
       fetch(e.request).catch(() => new Response(
-        '<h2 style="font-family:sans-serif;text-align:center;margin-top:60px;">Network Required</h2><p style="font-family:sans-serif;text-align:center;">Please turn on mobile data or Wi-Fi to access live exams and premium content.</p>',
+        '<div style="font-family:sans-serif;text-align:center;padding:50px 20px;"><h2>Network Required</h2><p>Turn on mobile data or Wi-Fi to take interactive exams or access premium content.<br><br>To read saved papers offline, go back and tap <b>Offline PDFs</b> at the top right.</p></div>',
         { headers: { 'Content-Type': 'text/html' } }
       ))
     );

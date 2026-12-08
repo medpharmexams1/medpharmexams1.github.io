@@ -251,14 +251,26 @@
   .badge-new { background: #ef4444; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 999px; margin-left: 5px; vertical-align: middle; text-transform: uppercase; }
 .btn-premium-top { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff !important; font-weight: 700; border-radius: 8px; padding: 8px 14px; text-decoration: none; display: inline-block; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3); }
 </style>
-<meta content="Free Medical School Exam Bank with 120-mark integrative exam papers, detailed marking schemes, and printable PDFs across Pharmacology, Anatomy, Physiology, Biochemistry, and Pathology." name="description"/><meta content="pharmacology exam questions, medical past papers pdf, anatomy exam bank, KMTC past papers, nursing pharmacology questions, USMLE physiology pathology mcqs" name="keywords"/><link href="manifest.json" rel="manifest"/><meta content="#0f172a" name="theme-color"/><link href="icon-192.png" rel="apple-touch-icon"/></head>
+<meta content="Free Medical School Exam Bank with 120-mark integrative exam papers, detailed marking schemes, and printable PDFs across Pharmacology, Anatomy, Physiology, Biochemistry, and Pathology." name="description"/><meta content="pharmacology exam questions, medical past papers pdf, anatomy exam bank, KMTC past papers, nursing pharmacology questions, USMLE physiology pathology mcqs" name="keywords"/><link href="manifest.json" rel="manifest"/><meta content="#0f172a" name="theme-color"/><link href="icon-192.png" rel="apple-touch-icon"/>
+<style id="pwa-mode-css">
+  #btnOfflinePdfs { display: none; }
+  @media all and (display-mode: standalone) {
+    #btnInstallApp { display: none !important; }
+    #btnOfflinePdfs { display: inline-block !important; }
+  }
+</style>
+</head>
 <body>
-<header style="; position: relative;">
+<header style="; position: relative;; position: relative;">
 <div id="pwa-install-wrap" style="position: absolute; top: 14px; right: 16px; z-index: 999;">
 <button id="btnInstallApp" onclick="triggerInstallApp()" style="background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border: 1px solid #6ee7b7; padding: 8px 14px; border-radius: 22px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);">
     📲 Install App (Free PDFs)
   </button>
+<button id="btnOfflinePdfs" onclick="openOfflineDrawer()" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border: 1px solid #93c5fd; padding: 8px 14px; border-radius: 22px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);">
+    📂 Offline PDFs
+  </button>
 </div>
+
 
 <img alt="MedPharm Integrative Exam Bank Logo" class="profile-logo" src="logo.jpg"/>
 <h1>MedPharm Integrative Exam Bank</h1>
@@ -1056,20 +1068,52 @@ function openTab(panelId, clickedBtn) {
 </div>
 <p>© 2026 MedPharm Integrative Exam Bank.</p>
 </footer>
+
+
+<div id="offline-modal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.85); z-index:9999; padding:20px; overflow-y:auto;">
+<div style="max-width:540px; margin:40px auto; background:#ffffff; border-radius:14px; padding:22px; color:#0f172a; font-family:sans-serif;">
+<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:12px;">
+<h3 style="margin:0; font-size:18px;">📂 Saved Offline PDFs</h3>
+<button onclick="document.getElementById('offline-modal').style.display='none'" style="background:#ef4444; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-weight:700; cursor:pointer;">Close ✕</button>
+</div>
+<p style="font-size:13px; color:#475569; margin:10px 0 14px;">Any free PDF you open while online is automatically saved here so you can read it anytime without bundles:</p>
+<div id="offline-pdf-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+</div>
+</div>
 <script id="pwa-script">
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
 });
+
 function triggerInstallApp() {
   if (deferredPrompt) {
     deferredPrompt.prompt();
     deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
   } else {
-    alert('To install MedPharm App:\n• Android Chrome: Tap the 3 dots (⋮) at top right -> "Install app" or "Add to Home screen".\n• iPhone Safari: Tap the Share button -> "Add to Home Screen".');
+    alert('To install MedPharm App:\n• Android Chrome: Tap the 3 dots (⋮) -> "Install app" or "Add to Home screen".\n• iPhone Safari: Tap Share -> "Add to Home Screen".');
   }
 }
+
+async function openOfflineDrawer() {
+  const modal = document.getElementById('offline-modal');
+  const list = document.getElementById('offline-pdf-list');
+  modal.style.display = 'block';
+  list.innerHTML = '<p style="color:#64748b;font-size:13px;">Loading saved PDFs...</p>';
+  const cache = await caches.open('medpharm-pwa-v2');
+  const keys = await cache.keys();
+  const pdfs = keys.filter(req => req.url.endsWith('.pdf'));
+  if (pdfs.length === 0) {
+    list.innerHTML = '<div style="background:#f8fafc;padding:14px;border-radius:8px;font-size:13px;color:#334155;">No PDFs saved offline yet! Open any free PDF paper while connected to data/Wi-Fi and it will automatically appear here for offline revision.</div>';
+    return;
+  }
+  list.innerHTML = pdfs.map(req => {
+    const name = decodeURIComponent(req.url.split('/').pop()).replace('.pdf', '').replace(/-/g, ' ').toUpperCase();
+    return '<a href="' + req.url + '" style="display:block;padding:12px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;color:#1e40af;font-weight:700;font-size:13px;text-decoration:none;">📄 ' + name + ' →</a>';
+  }).join('');
+}
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js'); });
 }
