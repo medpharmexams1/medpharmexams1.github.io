@@ -249,18 +249,33 @@
       text-decoration: underline;
     }
   </style>
+<style id="pwa-mode-css">
+  #btnOfflinePdfs { display: none; }
+  @media all and (display-mode: standalone) {
+    #btnInstallApp { display: none !important; }
+    #btnOfflinePdfs { display: inline-block !important; }
+  }
+</style>
 </head>
 <body>
-<header>
+<header style="; position: relative;">
+<div id="pwa-install-wrap" style="position: absolute; top: 14px; right: 16px; z-index: 999;">
+<button id="btnInstallApp" onclick="triggerInstallApp()" style="background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border: 1px solid #6ee7b7; padding: 8px 14px; border-radius: 22px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);">
+    📲 Install App (Free PDFs)
+  </button>
+<button id="btnOfflinePdfs" onclick="openOfflineDrawer()" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; border: 1px solid #93c5fd; padding: 8px 14px; border-radius: 22px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);">
+    📂 Offline PDFs
+  </button>
+</div>
 <img alt="MedPharm Integrative Exam Bank Logo" class="profile-logo" src="logo.jpg"/>
 <h1>MedPharm Integrative Exam Bank</h1>
 <p class="subtitle">Free 120-Mark Medical School Examination Papers Integrating Systemic Anatomy, Physiology &amp; Pharmacology (Web + Printable PDFs)</p>
 <div class="subject-tabs">
 <button class="tab-btn active" onclick="openTab('panel-pharm', this)">Pharmacology (25)</button>
-<button class="tab-btn" onclick="openTab('panel-anatomy', this)">Anatomy (6)</button>
+<button class="tab-btn" onclick="openTab('panel-anatomy', this)">Anatomy (12)</button>
 <button class="tab-btn" onclick="openTab('panel-physio', this)">Physiology (6)</button>
 <button class="tab-btn" onclick="openTab('panel-biochem', this)">Biochemistry (5)</button>
-<button class="tab-btn" onclick="openTab('panel-pathology', this)">Pathology (21)</button>
+<button class="tab-btn" onclick="openTab('panel-pathology', this)">Pathology (21)</button><button class="tab-btn" id="btn-microbiology" onclick="openTab('panel-microbiology', this)">Microbiology (26)</button><button class="tab-btn" id="btn-nurses" onclick="openTab('panel-nurses', this)">Nurses <sup style="background:#ef4444;color:#fff;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:800;margin-left:3px;">NEW</sup></button>
 <button class="tab-btn tab-premium" onclick="openTab('panel-premium', this)">Premium &amp; Suggestions</button>
 </div>
 </header>
@@ -268,7 +283,6 @@
 <!-- ========================================== -->
 <!-- TAB 1: PHARMACOLOGY (25 PAPERS)            -->
 <!-- ========================================== -->
-
 <div class="subject-panel active" id="panel-pharm">
 <div class="sub-nav">
 <a href="#neuropharm">Module 1: NeuroPharm (6)</a>
@@ -562,76 +576,139 @@
 <a class="btn-start" href="resp-tb-infections-tox-120mks.html">Start RespPharm Paper 6 →</a>
 </div>
 </div>
-
 </div><div class="subject-panel" id="panel-anatomy">
-<!-- MODULE 6: ANATOMY -->
-<div class="system-header" id="anatomy">
-<h2>Module 6: Systemic &amp; Regional Anatomy</h2>
-<span class="system-count">6 Full Papers • Coming Soon</span>
+<div class="system-header">
+<h2>1. Upper Limb &amp; Brachial Plexus (240 Marks)</h2>
+<span class="system-count">2 Papers • Active</span>
 </div>
 <div class="exam-grid">
-<div class="exam-card coming-soon">
+<div class="exam-card">
 <div>
-<span class="paper-tag">Paper 1 • 120 Marks</span>
-<h2>Upper &amp; Lower Limb Anatomy</h2>
-<p><strong>Section A:</strong> 40 Clinical MCQs (40 Mks)<br/>
-<strong>Section B:</strong> 8 Spotter &amp; Clinical Essays (80 Mks)<br/>
-<em>Covers brachial &amp; lumbosacral plexuses, nerve injuries, compartments &amp; joint biomechanics.</em></p>
+<span class="paper-tag">Upper Limb • Paper 1 • 120 Marks</span>
+<h2>Shoulder, Arm, Axilla &amp; Brachial Plexus</h2>
+<p>40 MCQs, 40 SAQs, 20 Fill-in-Blanks, Tabulation &amp; B&amp;W Brachial Plexus Diagram.</p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="anat-upper-limb-p1-120mks.html">Start Upper Limb Paper 1 →</a>
 </div>
-<div class="exam-card coming-soon">
+<div class="exam-card">
 <div>
-<span class="paper-tag">Paper 2 • 120 Marks</span>
-<h2>Thorax &amp; Cardiovascular Anatomy</h2>
-<p><strong>Section A:</strong> 40 Clinical MCQs (40 Mks)<br/>
-<strong>Section B:</strong> 8 Spotter &amp; Clinical Essays (80 Mks)<br/>
-<em>Covers mediastinum, coronary circulation, heart valves, pleura, lungs &amp; thoracic wall.</em></p>
+<span class="paper-tag">Upper Limb • Paper 2 • 120 Marks</span>
+<h2>Forearm, Wrist, Hand &amp; Extensor Compartments</h2>
+<p>40 MCQs, 40 SAQs, 20 Fill-in-Blanks, Tabulation &amp; B&amp;W Carpal Tunnel Diagram.</p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="anat-upper-limb-p2-120mks.html">Start Upper Limb Paper 2 →</a>
 </div>
-<div class="exam-card coming-soon">
+</div>
+<div class="system-header">
+<h2>2. Lower Limb &amp; Lumbosacral Plexus (240 Marks)</h2>
+<span class="system-count">2 Papers • Next Up</span>
+</div>
+<div class="exam-grid">
+<div class="exam-card" id="card-anat-t2-p1">
 <div>
-<span class="paper-tag">Paper 3 • 120 Marks</span>
-<h2>Abdomen, Pelvis &amp; Perineum</h2>
-<p><strong>Section A:</strong> 40 Clinical MCQs (40 Mks)<br/>
-<strong>Section B:</strong> 8 Spotter &amp; Clinical Essays (80 Mks)<br/>
-<em>Covers GI blood supply, portal-caval anastomoses, inguinal canal, pelvic floor &amp; urogenital tract.</em></p>
+<span class="paper-tag">Lower Limb • Paper 1 • 120 Marks</span>
+<h2>Gluteal Region, Thigh, Femoral Triangle &amp; Lumbar Plexus</h2>
+<p>40 MCQs, 40 SAQs, 20 Fill-in-Blanks, Tabulation &amp; B&amp;W Anatomical Diagram.</p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="anat-lower-limb-p1-120mks.html">Start Lower Limb Paper 1 →</a>
 </div>
-<div class="exam-card coming-soon">
+<div class="exam-card" id="card-anat-t2-p2">
 <div>
-<span class="paper-tag">Paper 4 • 120 Marks</span>
-<h2>Head, Neck &amp; Cranial Nerves</h2>
-<p><strong>Section A:</strong> 40 Clinical MCQs (40 Mks)<br/>
-<strong>Section B:</strong> 8 Spotter &amp; Clinical Essays (80 Mks)<br/>
-<em>Covers triangles of the neck, cranial nerve foramina, pharynx, larynx, orbit &amp; salivary glands.</em></p>
+<span class="paper-tag">Lower Limb • Paper 2 • 120 Marks</span>
+<h2>Popliteal Fossa, Leg Compartments, Ankle &amp; Foot Arches</h2>
+<p>40 MCQs, 40 SAQs, 20 Fill-in-Blanks, Tabulation &amp; B&amp;W Anatomical Diagram.</p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="anat-lower-limb-p2-120mks.html">Start Lower Limb Paper 2 →</a>
 </div>
-<div class="exam-card coming-soon">
+</div>
+<div class="system-header">
+<h2>3. Thorax &amp; Mediastinum (240 Marks)</h2>
+<span class="system-count">2 Papers</span>
+</div>
+<div class="exam-grid">
+<div class="exam-card" id="card-anat-t3-p1">
 <div>
-<span class="paper-tag">Paper 5 • 120 Marks</span>
-<h2>Neuroanatomy &amp; Spinal Cord</h2>
-<p><strong>Section A:</strong> 40 Clinical MCQs (40 Mks)<br/>
-<strong>Section B:</strong> 8 Spotter &amp; Clinical Essays (80 Mks)<br/>
-<em>Covers cerebral cortex, internal capsule, brainstem syndromes, ventricles &amp; ascending/descending tracts.</em></p>
+<span class="paper-tag">Thorax • Paper 1 • 120 Marks</span>
+<h2>Thoracic Wall, Pleura, Lungs &amp; Bronchopulmonary Segments</h2>
+<p>40 MCQs, 40 SAQs, 20 Fill-in-Blanks, Tabulation &amp; B&amp;W Anatomical Diagram.</p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="anat-thorax-p1-120mks.html">Start Thorax Paper 1 →</a>
 </div>
-<div class="exam-card coming-soon">
+<div class="exam-card" id="card-anat-t3-p2">
 <div>
-<span class="paper-tag">Paper 6 • 120 Marks</span>
-<h2>Embryology &amp; General Histology</h2>
-<p><strong>Section A:</strong> 40 Clinical MCQs (40 Mks)<br/>
-<strong>Section B:</strong> 8 Developmental &amp; Tissue Essays (80 Mks)<br/>
-<em>Covers pharyngeal arches, heart &amp; gut rotation, congenital anomalies &amp; epithelial/connective tissues.</em></p>
+<span class="paper-tag">Thorax • Paper 2 • 120 Marks</span>
+<h2>Heart, Coronary Circulation, Pericardium &amp; Mediastinum</h2>
+<p>40 MCQs, 40 SAQs, 20 Fill-in-Blanks, Tabulation &amp; B&amp;W Anatomical Diagram.</p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="anat-thorax-p2-120mks.html">Start Thorax Paper 2 →</a>
 </div>
 </div>
-
+<div class="system-header">
+<h2>4. Abdomen &amp; Pelvis (240 Marks)</h2>
+<span class="system-count">2 Papers</span>
+</div>
+<div class="exam-grid">
+<div class="exam-card" id="card-anat-t4-p1">
+<div>
+<span class="paper-tag">Abdomen • Paper 1 • 120 Marks</span>
+<h2>Anterior Abdominal Wall, Inguinal Canal, Peritoneum &amp; Foregut</h2>
+<p>40 MCQs, 40 SAQs, 20 Fill-in-Blanks, Tabulation &amp; B&amp;W Anatomical Diagram.</p>
+</div>
+<a class="btn-start" href="anat-abdomen-p1-120mks.html">Start Abdomen Paper 1 →</a>
+</div>
+<div class="exam-card" id="card-anat-t4-p2">
+<div>
+<span class="paper-tag">Pelvis • Paper 2 • 120 Marks</span>
+<h2>Midgut, Hindgut, Retroperitoneum, Pelvic Floor &amp; Perineum</h2>
+<p>40 MCQs, 40 SAQs, 20 Fill-in-Blanks, Tabulation &amp; B&amp;W Anatomical Diagram.</p>
+</div>
+<a class="btn-start" href="anat-pelvis-p2-120mks.html">Start Pelvis Paper 2 →</a>
+</div>
+</div>
+<div class="system-header">
+<h2>5. Head &amp; Neck (240 Marks)</h2>
+<span class="system-count">2 Papers</span>
+</div>
+<div class="exam-grid">
+<div class="exam-card" id="card-anat-t5-p1">
+<div>
+<span class="paper-tag">Head &amp; Neck • Paper 1 • 120 Marks</span>
+<h2>Triangles of the Neck, Thyroid, Carotid Sheath &amp; Pharynx/Larynx</h2>
+<p>40 MCQs, 40 SAQs, 20 Fill-in-Blanks, Tabulation &amp; B&amp;W Anatomical Diagram.</p>
+</div>
+<a class="btn-start" href="anat-head-neck-p1-120mks.html">Start Head &amp; Neck Paper 1 →</a>
+</div>
+<div class="exam-card" id="card-anat-t5-p2">
+<div>
+<span class="paper-tag">Head &amp; Neck • Paper 2 • 120 Marks</span>
+<h2>Scalp, Face, Parotid, Infratemporal Fossa, Orbit &amp; Cranial Nerves</h2>
+<p>40 MCQs, 40 SAQs, 20 Fill-in-Blanks, Tabulation &amp; B&amp;W Anatomical Diagram.</p>
+</div>
+<a class="btn-start" href="anat-head-neck-p2-120mks.html">Start Head &amp; Neck Paper 2 →</a>
+</div>
+</div>
+<div class="system-header">
+<h2>6. Neuroanatomy &amp; Embryology (240 Marks)</h2>
+<span class="system-count">2 Papers</span>
+</div>
+<div class="exam-grid">
+<div class="exam-card" id="card-anat-t6-p1">
+<div>
+<span class="paper-tag">Neuroanatomy • Paper 1 • 120 Marks</span>
+<h2>Spinal Cord, Brainstem, Cerebellum, Diencephalon &amp; Cerebral Cortex</h2>
+<p>40 MCQs, 40 SAQs, 20 Fill-in-Blanks, Tabulation &amp; B&amp;W Anatomical Diagram.</p>
+</div>
+<a class="btn-start" href="anat-neuro-p1-120mks.html">Start Neuroanatomy Paper 1 →</a>
+</div>
+<div class="exam-card" id="card-anat-t6-p2">
+<div>
+<span class="paper-tag">Embryology • Paper 2 • 120 Marks</span>
+<h2>General Embryology, Pharyngeal Arches &amp; Organogenesis</h2>
+<p>40 MCQs, 40 SAQs, 20 Fill-in-Blanks, Tabulation &amp; B&amp;W Anatomical Diagram.</p>
+</div>
+<a class="btn-start" href="anat-embryo-p2-120mks.html">Start Embryology Paper 2 →</a>
+</div>
+</div>
 </div><div class="subject-panel" id="panel-physio">
 <!-- MODULE 7: PHYSIOLOGY -->
 <div class="system-header" id="physiology">
@@ -700,7 +777,6 @@
 <span class="btn-disabled">Coming Soon • In Preparation</span>
 </div>
 </div>
-
 </div><div class="subject-panel" id="panel-biochem">
 <!-- MODULE 8: BIOCHEMISTRY -->
 <div class="system-header" id="biochemistry">
@@ -717,7 +793,6 @@
 <span class="btn-disabled">Coming Soon • In Preparation</span>
 </div>
 </div>
-
 </div><div class="subject-panel" id="panel-pathology">
 <div class="sub-nav">
 <a href="#pathology">Part 1: General Pathology (11 Papers)</a>
@@ -726,10 +801,10 @@
 <!-- MODULE 9: PATHOLOGY (GENERAL & SYSTEMIC) -->
 <div class="system-header" id="pathology">
 <h2>Module 9A: General Pathology (Part 1)</h2>
-<span class="system-count">11 Full Papers • Coming Soon</span>
+<span class="system-count">11 Full Papers • Active</span>
 </div>
 <div class="exam-grid">
-<div class="exam-card coming-soon">
+<div class="exam-card">
 <div>
 <span class="paper-tag">Gen Path 1 • 120 Marks</span>
 <h2>Cellular Adaptation, Cell Injury &amp; Cell Death</h2>
@@ -737,9 +812,9 @@
 <strong>Section B:</strong> 8 Clinical &amp; Morphology Essays (80 Mks)<br/>
 <em>Covers hypertrophy, metaplasia, reversible/irreversible injury, necrosis patterns, apoptosis &amp; autophagy.</em></p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="genpath-1-120mks.html">Start Gen Path Paper 1 →</a>
 </div>
-<div class="exam-card coming-soon">
+<div class="exam-card">
 <div>
 <span class="paper-tag">Gen Path 2 • 120 Marks</span>
 <h2>Acute &amp; Chronic Inflammation</h2>
@@ -747,9 +822,9 @@
 <strong>Section B:</strong> 8 Clinical &amp; Morphology Essays (80 Mks)<br/>
 <em>Covers vascular permeability, leukocyte extravasation, arachidonic acid mediators, complement &amp; granulomas.</em></p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="genpath-2-120mks.html">Start Gen Path Paper 2 →</a>
 </div>
-<div class="exam-card coming-soon">
+<div class="exam-card">
 <div>
 <span class="paper-tag">Gen Path 3 • 120 Marks</span>
 <h2>Tissue Regeneration, Wound Healing &amp; Fibrosis</h2>
@@ -757,9 +832,9 @@
 <strong>Section B:</strong> 8 Clinical &amp; Morphology Essays (80 Mks)<br/>
 <em>Covers labile/stable/permanent cells, growth factors, primary vs. secondary intention, keloids &amp; organ fibrosis.</em></p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="genpath-3-120mks.html">Start Gen Path Paper 3 →</a>
 </div>
-<div class="exam-card coming-soon">
+<div class="exam-card">
 <div>
 <span class="paper-tag">Gen Path 4 • 120 Marks</span>
 <h2>Hemodynamic Disorders, Thrombosis &amp; Shock</h2>
@@ -767,9 +842,9 @@
 <strong>Section B:</strong> 8 Clinical &amp; Morphology Essays (80 Mks)<br/>
 <em>Covers Starling forces, edema, Virchow's triad, DIC, fat/amniotic embolism, infarction &amp; shock stages.</em></p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="genpath-4-120mks.html">Start Gen Path Paper 4 →</a>
 </div>
-<div class="exam-card coming-soon">
+<div class="exam-card">
 <div>
 <span class="paper-tag">Gen Path 5 • 120 Marks</span>
 <h2>Genetic &amp; Chromosomal Disorders</h2>
@@ -777,9 +852,9 @@
 <strong>Section B:</strong> 8 Clinical &amp; Morphology Essays (80 Mks)<br/>
 <em>Covers Mendelian inheritance, lysosomal storage diseases, trisomies, sex chromosome disorders &amp; imprinting.</em></p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="genpath-5-120mks.html">Start Gen Path Paper 5 →</a>
 </div>
-<div class="exam-card coming-soon">
+<div class="exam-card">
 <div>
 <span class="paper-tag">Gen Path 6 • 120 Marks</span>
 <h2>Immunopathology, Hypersensitivity &amp; Amyloidosis</h2>
@@ -787,9 +862,9 @@
 <strong>Section B:</strong> 8 Clinical &amp; Morphology Essays (80 Mks)<br/>
 <em>Covers Types I–IV hypersensitivity, SLE, transplant rejection, primary/secondary immunodeficiencies &amp; amyloidosis.</em></p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="genpath-6-120mks.html">Start Gen Path Paper 6 →</a>
 </div>
-<div class="exam-card coming-soon">
+<div class="exam-card">
 <div>
 <span class="paper-tag">Gen Path 7 • 120 Marks</span>
 <h2>Neoplasia &amp; Molecular Carcinogenesis</h2>
@@ -797,9 +872,9 @@
 <strong>Section B:</strong> 8 Clinical &amp; Morphology Essays (80 Mks)<br/>
 <em>Covers benign vs. malignant hallmarks, oncogenes, tumor suppressors (p53, RB), paraneoplastic syndromes &amp; TNM staging.</em></p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="genpath-7-120mks.html">Start Gen Path Paper 7 →</a>
 </div>
-<div class="exam-card coming-soon">
+<div class="exam-card">
 <div>
 <span class="paper-tag">Gen Path 8 • 120 Marks</span>
 <h2>General Infectious Disease Pathology</h2>
@@ -807,9 +882,9 @@
 <strong>Section B:</strong> 8 Clinical &amp; Morphology Essays (80 Mks)<br/>
 <em>Covers host-pathogen tissue responses, granulomatous infections, viral cytopathic changes, fungal &amp; tropical pathology.</em></p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="genpath-8-120mks.html">Start Gen Path Paper 8 →</a>
 </div>
-<div class="exam-card coming-soon">
+<div class="exam-card">
 <div>
 <span class="paper-tag">Gen Path 9 • 120 Marks</span>
 <h2>Environmental, Toxicological &amp; Nutritional Pathology</h2>
@@ -817,9 +892,9 @@
 <strong>Section B:</strong> 8 Clinical &amp; Morphology Essays (80 Mks)<br/>
 <em>Covers tobacco/alcohol pathology, heavy metals, radiation injury, kwashiorkor/marasmus, vitamin deficiencies &amp; obesity.</em></p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="genpath-9-120mks.html">Start Gen Path Paper 9 →</a>
 </div>
-<div class="exam-card coming-soon">
+<div class="exam-card">
 <div>
 <span class="paper-tag">Gen Path 10 • 120 Marks</span>
 <h2>Pediatric, Perinatal &amp; Developmental Pathology</h2>
@@ -827,9 +902,9 @@
 <strong>Section B:</strong> 8 Clinical &amp; Morphology Essays (80 Mks)<br/>
 <em>Covers congenital malformations, TORCH infections, neonatal RDS, hydrops fetalis, Wilms tumor &amp; neuroblastoma.</em></p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="genpath-10-120mks.html">Start Gen Path Paper 10 →</a>
 </div>
-<div class="exam-card coming-soon">
+<div class="exam-card">
 <div>
 <span class="paper-tag">Gen Path 11 • 120 Marks</span>
 <h2>Blood Vessels &amp; Vascular Pathology</h2>
@@ -837,7 +912,7 @@
 <strong>Section B:</strong> 8 Clinical &amp; Morphology Essays (80 Mks)<br/>
 <em>Covers atherosclerosis pathogenesis, hypertensive arteriolosclerosis, large/medium/small vessel vasculitides &amp; aneurysms.</em></p>
 </div>
-<span class="btn-disabled">Coming Soon • In Preparation</span>
+<a class="btn-start" href="genpath-11-120mks.html">Start Gen Path Paper 11 →</a>
 </div>
 </div>
 <!-- MODULE 9B: SYSTEMIC PATHOLOGY (PART 2) -->
@@ -954,26 +1029,14 @@
 </form>
 </div>
 </div></div>
-
-
-
-
-
-
-
-
-
-
-
-
- <!-- closes panel-pathology -->
+<!-- closes panel-pathology -->
 <!-- ========================================== -->
 <!-- TAB 6: PREMIUM & TUTORING                  -->
 <!-- ========================================== -->
 <!-- CLOSES .container -->
 <!-- End of Suggestion Box -->
- <!-- closes panel-premium -->
- <!-- closes .container -->
+<!-- closes panel-premium -->
+<!-- closes .container -->
 <footer>
 <!-- Your existing footer stays untouched right here -->
 </footer>
@@ -998,7 +1061,56 @@ function openTab(panelId, clickedBtn) {
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-</script></body>
+</script>
+<div id="offline-modal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.85); z-index:9999; padding:20px; overflow-y:auto;">
+<div style="max-width:540px; margin:40px auto; background:#ffffff; border-radius:14px; padding:22px; color:#0f172a; font-family:sans-serif;">
+<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:12px;">
+<h3 style="margin:0; font-size:18px;">📂 Saved Offline PDFs</h3>
+<button onclick="document.getElementById('offline-modal').style.display='none'" style="background:#ef4444; color:#fff; border:none; border-radius:8px; padding:6px 12px; font-weight:700; cursor:pointer;">Close ✕</button>
+</div>
+<p style="font-size:13px; color:#475569; margin:10px 0 14px;">Any free PDF you open while online is automatically saved here so you can read it anytime without bundles:</p>
+<div id="offline-pdf-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+</div>
+</div>
+<script id="pwa-script">
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+function triggerInstallApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+  } else {
+    alert('To install MedPharm App:\n• Android Chrome: Tap the 3 dots (⋮) -> "Install app" or "Add to Home screen".\n• iPhone Safari: Tap Share -> "Add to Home Screen".');
+  }
+}
+
+async function openOfflineDrawer() {
+  const modal = document.getElementById('offline-modal');
+  const list = document.getElementById('offline-pdf-list');
+  modal.style.display = 'block';
+  list.innerHTML = '<p style="color:#64748b;font-size:13px;">Loading saved PDFs...</p>';
+  const cache = await caches.open('medpharm-pwa-v2');
+  const keys = await cache.keys();
+  const pdfs = keys.filter(req => req.url.endsWith('.pdf'));
+  if (pdfs.length === 0) {
+    list.innerHTML = '<div style="background:#f8fafc;padding:14px;border-radius:8px;font-size:13px;color:#334155;">No PDFs saved offline yet! Open any free PDF paper while connected to data/Wi-Fi and it will automatically appear here for offline revision.</div>';
+    return;
+  }
+  list.innerHTML = pdfs.map(req => {
+    const name = decodeURIComponent(req.url.split('/').pop()).replace('.pdf', '').replace(/-/g, ' ').toUpperCase();
+    return '<a href="' + req.url + '" style="display:block;padding:12px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;color:#1e40af;font-weight:700;font-size:13px;text-decoration:none;">📄 ' + name + ' →</a>';
+  }).join('');
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js'); });
+}
+</script>
+</body>
 </html>
 
       });
@@ -1017,5 +1129,3 @@ function openTab(panelId, clickedBtn) {
 </div>
 <p>© 2026 MedPharm Integrative Exam Bank.</p>
 </footer>
-
-
