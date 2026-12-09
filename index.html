@@ -1078,7 +1078,6 @@ window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
 });
-
 function triggerInstallApp() {
   if (deferredPrompt) {
     deferredPrompt.prompt();
@@ -1110,22 +1109,15 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js'); });
 }
 </script>
-</body>
-</html>
-
-      });
-
-      clickedBtn.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  
-
 
 <footer>
-<strong>MedPharm Integrative Exam Bank</strong> • Free Educational Resource for Students Worldwide
-    <div class="footer-buttons">
-<a class="btn-contact btn-email" href="mailto:medpharmbanks@gmail.com">Email Us</a>
-<a class="btn-contact btn-whatsapp" href="https://wa.me" rel="noopener" target="_blank">WhatsApp Business</a>
-</div>
-<p>© 2026 MedPharm Integrative Exam Bank.</p>
+  <strong>MedPharm Integrative Exam Bank</strong> • Free Educational Resource for Students Worldwide
+  <div class="footer-buttons">
+    <a class="btn-contact btn-email" href="mailto:medpharmbanks@gmail.com">Email Us</a>
+    <a class="btn-contact btn-whatsapp" href="https://wa.me" rel="noopener" target="_blank">WhatsApp Business</a>
+  </div>
+  <p>© 2026 MedPharm Integrative Exam Bank.</p>
 </footer>
+
+</body>
+</html>
